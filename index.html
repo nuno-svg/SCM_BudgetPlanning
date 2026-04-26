@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SCM Budget Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">SCM</span>
+          <div>
+            <strong>Budget Planner</strong>
+            <small>Angola Operations</small>
+          </div>
+        </div>
+        <nav aria-label="Secções">
+          <button class="nav-item active" data-view="dashboard">Dashboard</button>
+          <button class="nav-item" data-view="budget">Budget Build</button>
+          <button class="nav-item" data-view="monthly">Mensal</button>
+          <button class="nav-item" data-view="scenarios">Cenários</button>
+          <button class="nav-item" data-view="risks">Riscos</button>
+        </nav>
+        <div class="sidebar-footer">
+          <button id="resetData" class="ghost-button">Repor dados</button>
+          <button id="exportData" class="primary-button">Exportar JSON</button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Chevron Angola · Supply Chain Management</p>
+            <h1>Annual Budget Planning</h1>
+          </div>
+          <div class="toolbar">
+            <label>
+              Ano fiscal
+              <select id="fiscalYear">
+                <option>2026</option>
+                <option>2027</option>
+                <option>2028</option>
+              </select>
+            </label>
+            <label>
+              Mês fechado
+              <select id="closedMonth"></select>
+            </label>
+          </div>
+        </header>
+
+        <section id="dashboard" class="view active-view">
+          <div class="kpi-grid" id="kpiGrid"></div>
+          <div class="dashboard-grid">
+            <section class="panel wide">
+              <div class="panel-head">
+                <h2>Budget por área</h2>
+                <span>USD milhares</span>
+              </div>
+              <canvas id="categoryChart" height="260"></canvas>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>RAG YTD</h2>
+                <span id="ragSummary">-</span>
+              </div>
+              <div id="ragList" class="rag-list"></div>
+            </section>
+            <section class="panel wide">
+              <div class="panel-head">
+                <h2>Cash outflow mensal</h2>
+                <span>budget vs actual</span>
+              </div>
+              <canvas id="monthlyChart" height="260"></canvas>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Alertas</h2>
+                <span>prioridade</span>
+              </div>
+              <div id="alerts" class="alerts"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="budget" class="view">
+          <div class="section-head">
+            <div>
+              <h2>Budget Build</h2>
+              <p>Rubricas baseadas no template SCM, com BOE, orçamento e local content.</p>
+            </div>
+            <button id="addLine" class="primary-button">Adicionar linha</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Rubrica</th>
+                  <th>Área</th>
+                  <th>BOE</th>
+                  <th>Prior $K</th>
+                  <th>Budget $K</th>
+                  <th>Local %</th>
+                </tr>
+              </thead>
+              <tbody id="budgetRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="monthly" class="view">
+          <div class="section-head">
+            <div>
+              <h2>Controlo Mensal</h2>
+              <p>Actuals por mês, variação automática e estado RAG.</p>
+            </div>
+            <button id="fillActuals" class="ghost-button">Simular actuals</button>
+          </div>
+          <div class="table-wrap compact">
+            <table>
+              <thead id="monthlyHead"></thead>
+              <tbody id="monthlyRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="scenarios" class="view">
+          <div class="scenario-layout">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Drivers</h2>
+                <span>base case</span>
+              </div>
+              <div id="driverControls" class="drivers"></div>
+            </section>
+            <section class="panel wide">
+              <div class="panel-head">
+                <h2>Impacto dos cenários</h2>
+                <span>optimistic · base · stress</span>
+              </div>
+              <canvas id="scenarioChart" height="300"></canvas>
+              <div id="scenarioCards" class="scenario-cards"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="risks" class="view">
+          <div class="section-head">
+            <div>
+              <h2>Risk & Opportunity Register</h2>
+              <p>EMV = probabilidade × impacto. A provisão alimenta a reserva de risco.</p>
+            </div>
+            <button id="addRisk" class="primary-button">Adicionar risco</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Evento</th>
+                  <th>Categoria</th>
+                  <th>Tipo</th>
+                  <th>Prob %</th>
+                  <th>Impacto $K</th>
+                  <th>EMV $K</th>
+                  <th>Owner</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="riskRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
